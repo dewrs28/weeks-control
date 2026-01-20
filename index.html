@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Semana actual</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Inter, sans-serif;
+      background: transparent;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+    }
+    .week {
+      font-size: 32px;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+
+<div class="week" id="week"></div>
+
+<script>
+  const startDate = new Date("2026-02-02"); // FECHA INICIO
+  const now = new Date();
+
+  const diffDays = Math.floor(
+    (now - startDate) / (1000 * 60 * 60 * 24)
+  );
+
+  const weekNumber = Math.floor(diffDays / 7) + 1;
+
+  document.getElementById("week").textContent =
+    `📆 Semana ${weekNumber}`;
+</script>
+
+</body>
+</html>
